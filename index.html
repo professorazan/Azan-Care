@@ -1,538 +1,1001 @@
-html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome - Azan Care</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Azan Care - Elder Care App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4A90E2; /* Calm Blue */
+            --secondary: #5CDB95; /* Soft Green */
+            --accent: #FF6B6B; /* For alerts/SOS */
+            --light: #F7F9FC;
+            --dark: #2C3E50;
+            --gray: #7F8C8D;
+            --card-radius: 16px;
+            --button-radius: 12px;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            max-width: 400px;
+            min-height: 100vh;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Header Styles */
+        .app-header {
+            background: linear-gradient(135deg, var(--primary), #63B3ED);
+            color: white;
+            padding: 1.2rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(74, 144, 226, 0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 1rem;
+            padding-bottom: 80px; /* Space for bottom nav */
+            min-height: calc(100vh - 140px);
+        }
+
+        .app-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .app-section.active {
+            display: block;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 0.8rem 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--gray);
+            font-size: 0.75rem;
+            transition: var(--transition);
+            padding: 0.3rem 0.5rem;
+            border-radius: var(--button-radius);
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            background: rgba(74, 144, 226, 0.1);
+        }
+
+        .nav-icon {
+            font-size: 1.4rem;
+            margin-bottom: 0.2rem;
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: var(--card-radius);
+            padding: 1.2rem;
+            margin-bottom: 1.2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Welcome/Signup Screen */
+        .welcome-screen {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: linear-gradient(135deg, var(--primary), #63B3ED);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .welcome-logo {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-text h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-text p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: var(--card-radius);
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        .input-group {
+            margin-bottom: 1.2rem;
+            text-align: left;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #E2E8F0;
+            border-radius: var(--button-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--button-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: #3A7BC8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: #4BCA85;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+        }
+
+        .btn-accent:hover {
+            background: #FF5252;
+        }
+
+        /* Health Metrics Grid */
+        .health-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .health-metric {
+            background: linear-gradient(135deg, #E3F2FD, #F0F7FF);
+            border-radius: var(--card-radius);
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Reminders */
+        .reminder-item {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #F1F1F1;
+        }
+
+        .reminder-item:last-child {
+            border-bottom: none;
+        }
+
+        .reminder-time {
+            font-weight: 600;
+            color: var(--dark);
+            min-width: 80px;
+        }
+
+        .reminder-details {
+            flex-grow: 1;
+        }
+
+        .reminder-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F0F7FF;
+            color: var(--primary);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* SOS Button */
+        .sos-container {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            z-index: 99;
+        }
+
+        .sos-button {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sos-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+        }
+
+        .sos-button.pulse {
+            animation: pulse 1.5s infinite;
+        }
+
+        /* To-do List */
+        .todo-item {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #F1F1F1;
+        }
+
+        .todo-item:last-child {
+            border-bottom: none;
+        }
+
+        .todo-checkbox {
+            margin-right: 0.8rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #E2E8F0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .todo-checkbox.checked {
+            background: var(--secondary);
+            border-color: var(--secondary);
+            color: white;
+        }
+
+        .todo-text {
+            flex-grow: 1;
+        }
+
+        .todo-text.completed {
+            text-decoration: line-through;
+            color: var(--gray);
+        }
+
+        /* Care Circle */
+        .care-circle-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .care-member {
+            text-align: center;
+            padding: 1rem;
+            background: #F0F7FF;
+            border-radius: var(--card-radius);
+        }
+
+        .member-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 0.5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 420px) {
+            .app-container {
+                max-width: 100%;
+                box-shadow: none;
+            }
+            
+            .bottom-nav {
+                max-width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
-    <div class="app-container">
+    <!-- Welcome/Signup Screen -->
+    <div id="welcome-screen" class="welcome-screen">
+        <div class="welcome-logo">
+            <i class="fas fa-heartbeat"></i>
+        </div>
+        <div class="welcome-text">
+            <h1>Azan Care</h1>
+            <p>Compassionate care for your golden years</p>
+        </div>
+        
+        <div class="form-container">
+            <div id="signup-step" class="form-step active">
+                <h2 style="color: var(--dark); margin-bottom: 1.5rem;">Create Your Account</h2>
+                <div class="input-group">
+                    <label class="input-label">Full Name</label>
+                    <input type="text" id="name" class="input-field" placeholder="Enter your name">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Email Address</label>
+                    <input type="email" id="email" class="input-field" placeholder="Enter your email">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Password</label>
+                    <input type="password" id="password" class="input-field" placeholder="Create a password">
+                </div>
+                <button id="signup-btn" class="btn">Continue</button>
+            </div>
+            
+            <div id="age-step" class="form-step">
+                <h2 style="color: var(--dark); margin-bottom: 1.5rem;">Personalization</h2>
+                <p style="color: var(--gray); margin-bottom: 1.5rem;">Please provide your age for personalized care recommendations</p>
+                <div class="input-group">
+                    <label class="input-label">Your Age</label>
+                    <input type="number" id="age" class="input-field" placeholder="Enter your age">
+                </div>
+                <button id="age-submit-btn" class="btn">Complete Signup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Interface -->
+    <div id="app-interface" class="app-container" style="display: none;">
         <header class="app-header">
-            <div class="logo">Azan Care</div>
+            <div class="logo">
+                <div class="logo-icon">A</div>
+                <div class="logo-text">Azan Care</div>
+            </div>
+            <div class="user-avatar">
+                <i class="fas fa-user"></i>
+            </div>
         </header>
 
         <main class="main-content">
-            <div id="welcome-screen">
-                <div class="welcome-text">
-                    <h1>Welcome to Azan Care</h1>
-                    <p>Your trusted partner in elderly care.</p>
-                </div>
-
-                <div class="form-container" id="signup-form">
-                    <h2>Create an Account</h2>
-                    <input type="text" id="name" placeholder="Name" class="input-field">
-                    <input type="email" id="email" placeholder="Email" class="input-field">
-                    <input type="password" id="password" placeholder="Password" class="input-field">
-                    <button id="signup-btn" class="btn-primary">Sign Up</button>
-                </div>
-
-                <div class="form-container" id="age-form" style="display: none;">
-                    <h2>One last step!</h2>
-                    <p>Please provide your age for a personalized experience.</p>
-                    <input type="number" id="age" placeholder="Your Age" class="input-field">
-                    <button id="submit-age-btn" class="btn-primary">Continue</button>
-                </div>
-            </div>
-        </main>
-    </div>
-    <script src="script.js"></script>
-</body>
-</html>
-```
-
----
-
-### **`dashboard.html` (Main App Interface)**
-
-This file contains the main dashboard and all the other sections of the app after the user signs up.
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Azan Care</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <div class="app-container">
-        <header class="app-header">
-            <div class="logo">Azan</div>
-        </header>
-
-        <main class="main-content" id="dashboard-content">
-            <!-- Home Dashboard Section -->
-            <section id="home" class="app-section active">
-                <div class="health-summary card">
-                    <h3>Health Status Summary</h3>
-                    <div class="health-metrics">
-                        <div class="metric">
+            <!-- Home Dashboard -->
+            <section id="home-section" class="app-section active">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-heartbeat"></i> Health Summary</h2>
+                    <div class="health-grid">
+                        <div class="health-metric">
                             <span class="metric-value">72</span>
-                            <span class="metric-label">Heart Rate (BPM)</span>
+                            <span class="metric-label">Heart Rate</span>
                         </div>
-                        <div class="metric">
+                        <div class="health-metric">
                             <span class="metric-value">120/80</span>
                             <span class="metric-label">Blood Pressure</span>
                         </div>
-                        <div class="metric">
+                        <div class="health-metric">
+                            <span class="metric-value">98%</span>
+                            <span class="metric-label">Oxygen Level</span>
+                        </div>
+                        <div class="health-metric">
                             <span class="metric-value">3,450</span>
                             <span class="metric-label">Steps Today</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="reminders">
-                    <div class="card">
-                        <h3>Daily Medication</h3>
-                        <p>Aspirin - 8:00 AM</p>
-                        <p>Metformin - 9:00 PM</p>
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-pills"></i> Medication Reminders</h2>
+                    <div class="reminder-item">
+                        <div class="reminder-time">08:00 AM</div>
+                        <div class="reminder-details">
+                            <div class="reminder-title">Blood Pressure Medication</div>
+                            <div class="reminder-note">Take with food</div>
+                        </div>
+                        <div class="reminder-actions">
+                            <button class="action-btn"><i class="fas fa-check"></i></button>
+                        </div>
                     </div>
-                    <div class="card">
-                        <h3>Appointments</h3>
-                        <p>Dr. Smith - Friday, 10:00 AM</p>
+                    <div class="reminder-item">
+                        <div class="reminder-time">12:00 PM</div>
+                        <div class="reminder-details">
+                            <div class="reminder-title">Vitamin D Supplement</div>
+                            <div class="reminder-note">After lunch</div>
+                        </div>
+                        <div class="reminder-actions">
+                            <button class="action-btn"><i class="fas fa-check"></i></button>
+                        </div>
+                    </div>
+                    <div class="reminder-item">
+                        <div class="reminder-time">06:00 PM</div>
+                        <div class="reminder-details">
+                            <div class="reminder-title">Cholesterol Medicine</div>
+                            <div class="reminder-note">With dinner</div>
+                        </div>
+                        <div class="reminder-actions">
+                            <button class="action-btn"><i class="fas fa-check"></i></button>
+                        </div>
                     </div>
                 </div>
 
-                <button class="sos-button">SOS</button>
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-calendar-alt"></i> Upcoming Appointments</h2>
+                    <div class="reminder-item">
+                        <div class="reminder-time">Tomorrow</div>
+                        <div class="reminder-details">
+                            <div class="reminder-title">Dr. Smith - Cardiology</div>
+                            <div class="reminder-note">10:00 AM at City Hospital</div>
+                        </div>
+                    </div>
+                    <div class="reminder-item">
+                        <div class="reminder-time">Friday</div>
+                        <div class="reminder-details">
+                            <div class="reminder-title">Dental Checkup</div>
+                            <div class="reminder-note">2:30 PM at Smile Dental</div>
+                        </div>
+                    </div>
+                </div>
             </section>
 
-            <!-- Health Monitoring Section -->
-            <section id="health-monitoring" class="app-section">
-                <h2>Health Monitoring</h2>
+            <!-- Health Monitoring -->
+            <section id="health-section" class="app-section">
                 <div class="card">
-                    <h3>Vitals from Wearable</h3>
-                    <p>Heart Rate: <strong>75 BPM</strong></p>
-                    <p>Blood Pressure: <strong>122/81 mmHg</strong></p>
-                    <p>Steps: <strong>4,200</strong></p>
-                    <button class="btn-secondary">Sync Device</button>
+                    <h2 class="card-title"><i class="fas fa-heart"></i> Health Monitoring</h2>
+                    <p>Connected to your wearable devices</p>
+                    <div class="health-grid" style="margin-top: 1rem;">
+                        <div class="health-metric">
+                            <span class="metric-value">72</span>
+                            <span class="metric-label">Heart Rate</span>
+                        </div>
+                        <div class="health-metric">
+                            <span class="metric-value">120/80</span>
+                            <span class="metric-label">Blood Pressure</span>
+                        </div>
+                        <div class="health-metric">
+                            <span class="metric-value">98%</span>
+                            <span class="metric-label">Oxygen Level</span>
+                        </div>
+                        <div class="health-metric">
+                            <span class="metric-value">3,450</span>
+                            <span class="metric-label">Steps Today</span>
+                        </div>
+                    </div>
+                    <button class="btn" style="margin-top: 1rem;"><i class="fas fa-sync-alt"></i> Sync Device</button>
                 </div>
+
                 <div class="card">
-                    <h3>Health Reports</h3>
-                    <p>Generate your weekly or monthly health reports.</p>
-                    <button class="btn-secondary">Generate Report</button>
+                    <h2 class="card-title"><i class="fas fa-chart-line"></i> Health Reports</h2>
+                    <p>Generate your weekly or monthly health reports</p>
+                    <button class="btn btn-secondary" style="margin-top: 1rem;"><i class="fas fa-file-medical"></i> Generate Weekly Report</button>
                 </div>
-                <div class="card alert-system">
-                    <h3>Fall Detection System</h3>
-                    <p>Status: <span class="status-active">Active</span></p>
+
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-exclamation-triangle"></i> Fall Detection</h2>
+                    <p>Status: <span style="color: var(--secondary); font-weight: 600;">Active</span></p>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Emergency contacts will be notified automatically if a fall is detected.</p>
+                    <button class="btn" style="margin-top: 1rem;"><i class="fas fa-cog"></i> Configure Settings</button>
                 </div>
             </section>
 
-            <!-- Care Circle Section -->
-            <section id="care-circle" class="app-section">
-                <h2>Care Circle</h2>
+            <!-- Care Circle -->
+            <section id="care-section" class="app-section">
                 <div class="card">
-                    <h3>Family & Caregivers</h3>
-                    <ul class="care-list">
-                        <li>John Doe (Son)</li>
-                        <li>Jane Smith (Caregiver)</li>
-                    </ul>
-                    <button class="btn-secondary">Add Member</button>
+                    <h2 class="card-title"><i class="fas fa-users"></i> Your Care Circle</h2>
+                    <div class="care-circle-grid">
+                        <div class="care-member">
+                            <div class="member-avatar">J</div>
+                            <div class="member-name">John Doe</div>
+                            <div class="member-relation">Son</div>
+                        </div>
+                        <div class="care-member">
+                            <div class="member-avatar">S</div>
+                            <div class="member-name">Sarah Smith</div>
+                            <div class="member-relation">Daughter</div>
+                        </div>
+                        <div class="care-member">
+                            <div class="member-avatar">M</div>
+                            <div class="member-name">Dr. Miller</div>
+                            <div class="member-relation">Physician</div>
+                        </div>
+                        <div class="care-member">
+                            <div class="member-avatar">+</div>
+                            <div class="member-name">Add Member</div>
+                            <div class="member-relation">Caregiver</div>
+                        </div>
+                    </div>
                 </div>
+
                 <div class="card">
-                    <h3>Emergency Notifications</h3>
+                    <h2 class="card-title"><i class="fas fa-bell"></i> Emergency Notifications</h2>
                     <p>Your care circle will be notified in case of an emergency.</p>
+                    <button class="btn" style="margin-top: 1rem;"><i class="fas fa-share-alt"></i> Test Notification</button>
                 </div>
-                 <div class="card">
-                    <h3>Share Reports</h3>
+
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-share"></i> Share Reports</h2>
                     <p>Share your health reports with your care circle.</p>
-                    <button class="btn-secondary">Share Weekly Report</button>
+                    <button class="btn btn-secondary" style="margin-top: 1rem;"><i class="fas fa-envelope"></i> Share Weekly Report</button>
                 </div>
             </section>
 
-            <!-- Daily Life Support Section -->
-            <section id="daily-life" class="app-section">
-                <h2>Daily To-Do List</h2>
+            <!-- Daily Support -->
+            <section id="support-section" class="app-section">
                 <div class="card">
-                    <div class="todo-container">
-                        <input type="text" id="todo-input" placeholder="Add a new task...">
-                        <button id="add-todo-btn" class="btn-primary">Add</button>
-                        <ul id="todo-list"></ul>
+                    <h2 class="card-title"><i class="fas fa-tasks"></i> Daily To-Do List</h2>
+                    <div style="display: flex; margin-bottom: 1rem;">
+                        <input type="text" id="todo-input" class="input-field" placeholder="Add a new task..." style="flex-grow: 1; margin-right: 0.5rem;">
+                        <button id="add-todo-btn" class="btn" style="width: auto; padding: 0.8rem 1rem;">Add</button>
+                    </div>
+                    <div id="todo-list">
+                        <div class="todo-item">
+                            <div class="todo-checkbox"><i class="fas fa-check"></i></div>
+                            <div class="todo-text">Take morning medication</div>
+                            <button class="action-btn"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <div class="todo-item">
+                            <div class="todo-checkbox"></div>
+                            <div class="todo-text">Go for a 15-minute walk</div>
+                            <button class="action-btn"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <div class="todo-item">
+                            <div class="todo-checkbox"></div>
+                            <div class="todo-text">Drink 8 glasses of water</div>
+                            <button class="action-btn"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-utensils"></i> Meal Reminders</h2>
+                    <div class="reminder-item">
+                        <div class="reminder-time">08:30 AM</div>
+                        <div class="reminder-details">
+                            <div class="reminder-title">Breakfast</div>
+                            <div class="reminder-note">Oatmeal with fruits</div>
+                        </div>
+                    </div>
+                    <div class="reminder-item">
+                        <div class="reminder-time">12:30 PM</div>
+                        <div class="reminder-details">
+                            <div class="reminder-title">Lunch</div>
+                            <div class="reminder-note">Grilled chicken with vegetables</div>
+                        </div>
+                    </div>
+                    <div class="reminder-item">
+                        <div class="reminder-time">06:30 PM</div>
+                        <div class="reminder-details">
+                            <div class="reminder-title">Dinner</div>
+                            <div class="reminder-note">Salmon with quinoa</div>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Settings Section -->
-            <section id="settings" class="app-section">
-                <h2>Settings</h2>
+            <!-- Settings -->
+            <section id="settings-section" class="app-section">
                 <div class="card">
-                    <h3>Profile Management</h3>
-                    <input type="text" value="Current User" class="input-field">
-                    <input type="email" value="user@example.com" class="input-field">
-                    <button class="btn-secondary">Update Profile</button>
+                    <h2 class="card-title"><i class="fas fa-user-cog"></i> Profile Settings</h2>
+                    <div class="input-group">
+                        <label class="input-label">Full Name</label>
+                        <input type="text" class="input-field" value="John Doe">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Email Address</label>
+                        <input type="email" class="input-field" value="john.doe@example.com">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Phone Number</label>
+                        <input type="tel" class="input-field" value="+1 (555) 123-4567">
+                    </div>
+                    <button class="btn">Update Profile</button>
                 </div>
+
                 <div class="card">
-                    <h3>Data Privacy</h3>
-                    <p>Manage who can see your health data.</p>
-                    <select class="input-field">
-                        <option>Allow all care circle members</option>
-                        <option>Allow only specific members</option>
-                        <option>Do not share</option>
-                    </select>
+                    <h2 class="card-title"><i class="fas fa-shield-alt"></i> Privacy & Security</h2>
+                    <div class="input-group">
+                        <label class="input-label">Data Sharing</label>
+                        <select class="input-field">
+                            <option>Share with all care circle members</option>
+                            <option>Share with specific members only</option>
+                            <option>Do not share health data</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Emergency Access</label>
+                        <select class="input-field">
+                            <option>Full access for all emergency contacts</option>
+                            <option>Limited access</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-secondary">Save Preferences</button>
                 </div>
+
                 <div class="card">
-                    <h3>Language</h3>
-                    <select class="input-field">
-                        <option>English</option>
-                    </select>
+                    <h2 class="card-title"><i class="fas fa-language"></i> Language & Accessibility</h2>
+                    <div class="input-group">
+                        <label class="input-label">Language</label>
+                        <select class="input-field">
+                            <option>English</option>
+                            <option>Spanish</option>
+                            <option>French</option>
+                            <option>German</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Font Size</label>
+                        <select class="input-field">
+                            <option>Medium</option>
+                            <option>Large</option>
+                            <option>Extra Large</option>
+                        </select>
+                    </div>
+                    <button class="btn">Apply Settings</button>
                 </div>
             </section>
         </main>
 
+        <!-- SOS Button -->
+        <div class="sos-container">
+            <button class="sos-button">SOS</button>
+        </div>
+
+        <!-- Bottom Navigation -->
         <nav class="bottom-nav">
-            <a href="#home" class="nav-item active"><span class="nav-icon">🏠</span> Home</a>
-            <a href="#health-monitoring" class="nav-item"><span class="nav-icon">❤️</span> Health</a>
-            <a href="#care-circle" class="nav-item"><span class="nav-icon">👥</span> Circle</a>
-            <a href="#daily-life" class="nav-item"><span class="nav-icon">✅</span> To-Do</a>
-            <a href="#settings" class="nav-item"><span class="nav-icon">⚙️</span> Settings</a>
+            <a href="#home-section" class="nav-item active">
+                <i class="nav-icon fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#health-section" class="nav-item">
+                <i class="nav-icon fas fa-heartbeat"></i>
+                <span>Health</span>
+            </a>
+            <a href="#care-section" class="nav-item">
+                <i class="nav-icon fas fa-users"></i>
+                <span>Circle</span>
+            </a>
+            <a href="#support-section" class="nav-item">
+                <i class="nav-icon fas fa-tasks"></i>
+                <span>Support</span>
+            </a>
+            <a href="#settings-section" class="nav-item">
+                <i class="nav-icon fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
         </nav>
     </div>
-    <script src="script.js"></script>
-</body>
-</html>
-```
 
----
-
-### **`style.css` (Styling)**
-
-This file contains all the CSS rules to style the app with the specified branding and a modern, senior-friendly UI.
-
-```css
-:root {
-    --primary-color: #ADD8E6; /* Light Blue */
-    --secondary-color: #90EE90; /* Soft Green */
-    --background-color: #FFFFFF; /* White */
-    --text-color: #333333;
-    --card-bg-color: #F9F9F9;
-    --border-radius: 15px;
-    --font-size-large: 1.2rem;
-    --font-size-regular: 1rem;
-    --font-size-xl: 2rem;
-}
-
-body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    margin: 0;
-    background-color: #f0f2f5;
-    color: var(--text-color);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-}
-
-.app-container {
-    width: 100%;
-    max-width: 400px;
-    height: 800px;
-    background-color: var(--background-color);
-    border-radius: var(--border-radius);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-.app-header {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 1rem;
-    text-align: center;
-}
-
-.logo {
-    font-size: 1.5rem;
-    font-weight: bold;
-}
-
-.main-content {
-    flex-grow: 1;
-    padding: 1.5rem;
-    overflow-y: auto;
-}
-
-.welcome-text {
-    text-align: center;
-    margin-bottom: 2rem;
-}
-
-.form-container {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-.input-field {
-    width: 100%;
-    padding: 0.8rem;
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    font-size: var(--font-size-regular);
-    box-sizing: border-box;
-}
-
-.btn-primary {
-    background-color: var(--secondary-color);
-    color: white;
-    border: none;
-    padding: 1rem;
-    border-radius: 10px;
-    font-size: var(--font-size-large);
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-.btn-primary:hover {
-    background-color: #78c878;
-}
-
-.btn-secondary {
-    background-color: #f0f0f0;
-    color: var(--text-color);
-    border: 1px solid #ddd;
-    padding: 0.8rem 1.2rem;
-    border-radius: 10px;
-    cursor: pointer;
-}
-
-.card {
-    background-color: var(--card-bg-color);
-    border-radius: var(--border-radius);
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-}
-
-.health-summary .health-metrics {
-    display: flex;
-    justify-content: space-around;
-    text-align: center;
-    margin-top: 1rem;
-}
-
-.metric .metric-value {
-    display: block;
-    font-size: var(--font-size-xl);
-    font-weight: bold;
-}
-
-.metric .metric-label {
-    font-size: 0.9rem;
-    color: #666;
-}
-
-.sos-button {
-    width: 120px;
-    height: 120px;
-    background-color: #ff4d4d;
-    color: white;
-    border: none;
-    border-radius: 50%;
-    font-size: 2.5rem;
-    font-weight: bold;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 2rem auto;
-    cursor: pointer;
-    box-shadow: 0 4px 10px rgba(255, 77, 77, 0.4);
-    transition: transform 0.2s;
-}
-
-.sos-button:active {
-    transform: scale(0.95);
-}
-
-.bottom-nav {
-    display: flex;
-    justify-content: space-around;
-    padding: 0.5rem 0;
-    background-color: #fff;
-    border-top: 1px solid #eee;
-}
-
-.nav-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-decoration: none;
-    color: #999;
-    font-size: 0.8rem;
-    padding: 0.5rem;
-    border-radius: 10px;
-    transition: background-color 0.3s;
-}
-
-.nav-item .nav-icon {
-    font-size: 1.5rem;
-    margin-bottom: 0.2rem;
-}
-
-.nav-item.active {
-    color: var(--primary-color);
-}
-
-.app-section {
-    display: none;
-}
-
-.app-section.active {
-    display: block;
-}
-
-.status-active {
-    color: green;
-    font-weight: bold;
-}
-
-.todo-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-#todo-input {
-    flex-grow: 1;
-    border-radius: 10px;
-    border: 1px solid #ccc;
-    padding: 0.8rem;
-}
-
-#add-todo-btn {
-    padding: 0.8rem 1rem;
-    border-radius: 10px;
-}
-
-#todo-list {
-    list-style: none;
-    padding: 0;
-    width: 100%;
-    margin-top: 1rem;
-}
-
-#todo-list li {
-    background-color: white;
-    padding: 0.8rem;
-    border-radius: 10px;
-    margin-bottom: 0.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: var(--font-size-regular);
-}
-
-.delete-btn {
-    background-color: #ffcccc;
-    border: none;
-    color: #ff0000;
-    padding: 0.3rem 0.6rem;
-    border-radius: 5px;
-    cursor: pointer;
-}
-```
-
----
-
-### **`script.js` (Functionality)**
-
-This file contains the JavaScript code to make the app interactive.
-
-```javascript
-document.addEventListener('DOMContentLoaded', () => {
-
-    // --- Signup Page Logic ---
-    const signupBtn = document.getElementById('signup-btn');
-    const submitAgeBtn = document.getElementById('submit-age-btn');
-    const signupForm = document.getElementById('signup-form');
-    const ageForm = document.getElementById('age-form');
-
-    if (signupBtn) {
-        signupBtn.addEventListener('click', () => {
-            // Basic validation
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-
-            if (name && email && password) {
-                signupForm.style.display = 'none';
-                ageForm.style.display = 'flex';
-            } else {
-                alert('Please fill out all fields.');
-            }
-        });
-    }
-
-    if (submitAgeBtn) {
-        submitAgeBtn.addEventListener('click', () => {
-            const age = document.getElementById('age').value;
-            if (age && age > 0) {
-                // In a real app, you would save this data and then navigate.
-                // For this example, we'll just navigate to the dashboard page.
-                window.location.href = 'dashboard.html';
-            } else {
-                alert('Please enter a valid age.');
-            }
-        });
-    }
-
-
-    // --- Dashboard Page Logic ---
-    if (document.getElementById('dashboard-content')) {
-        const navItems = document.querySelectorAll('.nav-item');
-        const sections = document.querySelectorAll('.app-section');
-
-        // Navigation
-        navItems.forEach(item => {
-            item.addEventListener('click', (e) => {
-                e.preventDefault();
-
-                // Update active nav item
-                navItems.forEach(nav => nav.classList.remove('active'));
-                item.classList.add('active');
-
-                // Show the correct section
-                const targetId = item.getAttribute('href').substring(1);
-                sections.forEach(section => {
-                    if (section.id === targetId) {
-                        section.classList.add('active');
-                    } else {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Welcome/Signup Screen Logic
+            const welcomeScreen = document.getElementById('welcome-screen');
+            const appInterface = document.getElementById('app-interface');
+            const signupStep = document.getElementById('signup-step');
+            const ageStep = document.getElementById('age-step');
+            const signupBtn = document.getElementById('signup-btn');
+            const ageSubmitBtn = document.getElementById('age-submit-btn');
+            
+            // Navigation Logic
+            const navItems = document.querySelectorAll('.nav-item');
+            const appSections = document.querySelectorAll('.app-section');
+            
+            // To-Do List Logic
+            const todoInput = document.getElementById('todo-input');
+            const addTodoBtn = document.getElementById('add-todo-btn');
+            const todoList = document.getElementById('todo-list');
+            
+            // SOS Button Logic
+            const sosButton = document.querySelector('.sos-button');
+            
+            // Signup Process
+            signupBtn.addEventListener('click', function() {
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                
+                if (name && email && password) {
+                    signupStep.classList.remove('active');
+                    ageStep.classList.add('active');
+                } else {
+                    alert('Please fill in all fields.');
+                }
+            });
+            
+            ageSubmitBtn.addEventListener('click', function() {
+                const age = document.getElementById('age').value;
+                
+                if (age && age >= 60) {
+                    welcomeScreen.style.display = 'none';
+                    appInterface.style.display = 'block';
+                } else {
+                    alert('Please enter a valid age (60 or above).');
+                }
+            });
+            
+            // Navigation
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all nav items
+                    navItems.forEach(navItem => {
+                        navItem.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked nav item
+                    this.classList.add('active');
+                    
+                    // Hide all sections
+                    appSections.forEach(section => {
                         section.classList.remove('active');
+                    });
+                    
+                    // Show the target section
+                    const targetId = this.getAttribute('href');
+                    document.querySelector(targetId).classList.add('active');
+                });
+            });
+            
+            // To-Do List Functionality
+            addTodoBtn.addEventListener('click', function() {
+                const taskText = todoInput.value.trim();
+                
+                if (taskText) {
+                    const todoItem = document.createElement('div');
+                    todoItem.className = 'todo-item';
+                    
+                    todoItem.innerHTML = `
+                        <div class="todo-checkbox"></div>
+                        <div class="todo-text">${taskText}</div>
+                        <button class="action-btn"><i class="fas fa-trash"></i></button>
+                    `;
+                    
+                    // Add event listener to the checkbox
+                    const checkbox = todoItem.querySelector('.todo-checkbox');
+                    const todoText = todoItem.querySelector('.todo-text');
+                    
+                    checkbox.addEventListener('click', function() {
+                        this.classList.toggle('checked');
+                        todoText.classList.toggle('completed');
+                    });
+                    
+                    // Add event listener to the delete button
+                    const deleteBtn = todoItem.querySelector('.action-btn');
+                    deleteBtn.addEventListener('click', function() {
+                        todoItem.remove();
+                    });
+                    
+                    todoList.appendChild(todoItem);
+                    todoInput.value = '';
+                }
+            });
+            
+            // Initialize existing todo items with event listeners
+            document.querySelectorAll('.todo-item').forEach(item => {
+                const checkbox = item.querySelector('.todo-checkbox');
+                const todoText = item.querySelector('.todo-text');
+                const deleteBtn = item.querySelector('.action-btn');
+                
+                checkbox.addEventListener('click', function() {
+                    this.classList.toggle('checked');
+                    todoText.classList.toggle('completed');
+                });
+                
+                deleteBtn.addEventListener('click', function() {
+                    item.remove();
+                });
+            });
+            
+            // SOS Button Functionality
+            sosButton.addEventListener('click', function() {
+                // Add pulse animation
+                this.classList.add('pulse');
+                
+                // Show confirmation dialog
+                if (confirm('Are you sure you want to send an emergency alert to your care circle?')) {
+                    alert('Emergency alert sent! Your care circle has been notified.');
+                    
+                    // In a real app, this would trigger notifications to emergency contacts
+                }
+                
+                // Remove pulse animation after 3 seconds
+                setTimeout(() => {
+                    this.classList.remove('pulse');
+                }, 3000);
+            });
+            
+            // Medication reminder check buttons
+            document.querySelectorAll('.reminder-actions .action-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const reminderItem = this.closest('.reminder-item');
+                    const reminderTitle = reminderItem.querySelector('.reminder-title');
+                    
+                    if (this.innerHTML.includes('fa-check')) {
+                        this.innerHTML = '<i class="fas fa-undo"></i>';
+                        reminderTitle.style.textDecoration = 'line-through';
+                        reminderTitle.style.color = 'var(--gray)';
+                    } else {
+                        this.innerHTML = '<i class="fas fa-check"></i>';
+                        reminderTitle.style.textDecoration = 'none';
+                        reminderTitle.style.color = 'var(--dark)';
                     }
                 });
             });
         });
-
-        // To-Do List
-        const todoInput = document.getElementById('todo-input');
-        const addTodoBtn = document.getElementById('add-todo-btn');
-        const todoList = document.getElementById('todo-list');
-
-        addTodoBtn.addEventListener('click', () => {
-            const taskText = todoInput.value.trim();
-            if (taskText !== '') {
-                const listItem = document.createElement('li');
-                listItem.textContent = taskText;
-
-                const deleteBtn = document.createElement('button');
-                deleteBtn.textContent = 'Delete';
-                deleteBtn.className = 'delete-btn';
-                deleteBtn.onclick = () => {
-                    listItem.remove();
-                };
-
-                listItem.appendChild(deleteBtn);
-                todoList.appendChild(listItem);
-                todoInput.value = '';
-            }
-        });
-
-        // SOS Button
-        const sosButton = document.querySelector('.sos-button');
-        sosButton.addEventListener('click', () => {
-            alert('Emergency Alert Sent! Your care circle has been notified.');
-        });
-    }
-});
+    </script>
+</body>
+</html>
